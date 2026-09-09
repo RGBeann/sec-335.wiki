@@ -250,7 +250,7 @@ An attacker could use the operating-system version and build information to fing
 **MITRE ATT&CK:**  
 `T1082 - System Information Discovery`
 
-<!-- DRAG SYSTEMINFO SCREENSHOT HERE -->
+<img width="1008" height="544" alt="02-ipconfig" src="https://github.com/user-attachments/assets/6edd4b2b-f5dd-4951-8a91-b38a579bda9b" />
 
 ---
 
@@ -275,7 +275,7 @@ An attacker could use this information to identify the local subnet, network inf
 **MITRE ATT&CK:**  
 `T1016 - System Network Configuration Discovery`
 
-<!-- DRAG IPCONFIG SCREENSHOT HERE -->
+<img width="1008" height="544" alt="02-ipconfig" src="https://github.com/user-attachments/assets/5471544b-0eb7-4965-b514-346c00babd50" />
 
 ---
 
@@ -299,7 +299,9 @@ An attacker could use this information to determine whether the current account 
 **MITRE ATT&CK:**  
 `T1033 - System Owner/User Discovery`
 
-<!-- DRAG WHOAMI SCREENSHOT HERE -->
+<img width="1249" height="792" alt="03-whoami-groups" src="https://github.com/user-attachments/assets/8561606c-e533-448e-ad56-9f129332a693" />
+<img width="1195" height="628" alt="04-whoami-privileges" src="https://github.com/user-attachments/assets/06d86885-9327-4f77-9b5d-a82b327923d0" />
+
 
 ---
 
@@ -327,7 +329,7 @@ An attacker could use the process list to identify security software, administra
 **MITRE ATT&CK:**  
 `T1057 - Process Discovery`
 
-<!-- DRAG TASKLIST SCREENSHOT HERE -->
+<<img width="1243" height="844" alt="05-tasklist" src="https://github.com/user-attachments/assets/61a9b235-df10-494f-a1a6-bf06afd92ac5" />
 
 ---
 
@@ -355,8 +357,7 @@ An attacker could use this information to identify listening services, active co
 **MITRE ATT&CK:**  
 `T1016 - System Network Configuration Discovery`
 
-<!-- DRAG NETSTAT SCREENSHOT HERE -->
-
+<img width="1075" height="841" alt="06-netstat" src="https://github.com/user-attachments/assets/92af134e-d06e-4d36-8c74-38e0df2de77b" />
 ---
 
 ## 6. net.exe
@@ -379,8 +380,7 @@ An attacker could use this command to identify privileged accounts.
 **MITRE ATT&CK:**  
 `T1069.001 - Permission Groups Discovery: Local Groups`
 
-<!-- DRAG NET LOCALGROUP SCREENSHOT HERE -->
-
+<img width="967" height="214" alt="07-net-admins" src="https://github.com/user-attachments/assets/41c1ea83-41f5-44ac-bc8a-2de01e67bd17" />
 ---
 
 ## 7. wmic.exe
@@ -398,8 +398,7 @@ An attacker could use this information to determine how much storage is availabl
 **MITRE ATT&CK:**  
 `T1082 - System Information Discovery`
 
-<!-- DRAG WMIC LOGICAL DISK SCREENSHOT HERE -->
-
+<img width="645" height="85" alt="08-wmic-logicaldisk" src="https://github.com/user-attachments/assets/b2593267-e33b-4da8-8bd1-e66d4ff89f26" />
 ---
 
 ## 8. PowerShell.exe
@@ -422,8 +421,7 @@ An attacker could use this information to identify users who have recently acces
 **Execution Method:**  
 `T1059.001 - PowerShell`
 
-<!-- DRAG POWERSHELL LOGON SCREENSHOT HERE -->
-
+<img width="1141" height="267" alt="09-powershell-logons" src="https://github.com/user-attachments/assets/eb9820a4-41d5-408b-b61f-06c1209306fb" />
 ---
 
 # Task 3 - Execution, Download, and Defense Evasion
@@ -472,8 +470,7 @@ Using a trusted Windows binary allows encoded information to be decoded without 
 **MITRE ATT&CK:**  
 `T1140 - Deobfuscate/Decode Files or Information`
 
-<!-- DRAG CERTUTIL SCREENSHOT HERE -->
-
+<img width="1096" height="168" alt="10-certutil-decode" src="https://github.com/user-attachments/assets/dd6a8770-fc8a-4708-8050-2e0e2b9d0cfa" />
 Clean up:
 
 ```cmd
@@ -507,8 +504,7 @@ Because PowerShell is built into Windows and commonly used for legitimate admini
 **Related Transfer Behavior:**  
 `T1105 - Ingress Tool Transfer`
 
-<!-- DRAG POWERSHELL DOWNLOAD SCREENSHOT HERE -->
-
+<img width="1300" height="280" alt="11-powershell-download" src="https://github.com/user-attachments/assets/7b447703-a7b6-493d-b6b6-0e8b6433e08e" />
 Clean up:
 
 ```cmd
@@ -540,8 +536,7 @@ The Volt Typhoon advisory documents WMIC process creation being used to launch `
 **MITRE ATT&CK:**  
 `T1047 - Windows Management Instrumentation`
 
-<!-- DRAG WMIC PROCESS CREATION SCREENSHOT HERE -->
-
+<img width="1279" height="318" alt="12-wmic-process-create" src="https://github.com/user-attachments/assets/1237d077-077c-4932-912d-1f12210b8ec4" />
 Clean up:
 
 ```cmd
@@ -571,8 +566,7 @@ Because it is normally present on Windows systems and is frequently used by legi
 **MITRE ATT&CK:**  
 `T1059.003 - Command and Scripting Interpreter: Windows Command Shell`
 
-<!-- DRAG CMD SCREENSHOT HERE -->
-
+<img width="1090" height="147" alt="13-cmd-execution" src="https://github.com/user-attachments/assets/18269333-40c7-408c-8b3a-5c2ac160b15e" />
 Clean up:
 
 ```cmd
@@ -604,8 +598,7 @@ The lab demonstration should remain limited to viewing existing shadow-copy info
 **MITRE ATT&CK:**  
 `T1006 - Direct Volume Access`
 
-<!-- DRAG VSSADMIN SCREENSHOT HERE -->
-
+<img width="1081" height="333" alt="14-vssadmin-original-evidence" src="https://github.com/user-attachments/assets/c7c395e5-096c-4861-a011-8a9a77f457ba" />
 ---
 
 ## 6. netsh.exe
@@ -642,8 +635,7 @@ Volt Typhoon abused Netsh PortProxy functionality to redirect traffic through co
 **Related Technique:**  
 `T1112 - Modify Registry`
 
-<!-- DRAG NETSH PORTPROXY SCREENSHOT HERE -->
-
+<img width="1183" height="319" alt="15-netsh-portproxy" src="https://github.com/user-attachments/assets/169260ae-70c3-4e61-acfa-e997899c10af" />
 Remove the rule:
 
 ```cmd
@@ -826,40 +818,35 @@ Sysmon captured the execution of `powershell.exe`.
 
 The event records the executable path, command line, user, process ID, parent process, and other process information.
 
-<!-- DRAG SYSMON POWERSHELL SCREENSHOT HERE -->
-
+<img width="768" height="558" alt="16-sysmon-powershell" src="https://github.com/user-attachments/assets/7aecdea3-782a-4127-b394-75930003fbf4" />
 ---
 
 ## systeminfo.exe Detection
 
 Sysmon Event ID 1 captured `systeminfo.exe`.
 
-<!-- DRAG SYSMON SYSTEMINFO SCREENSHOT HERE -->
-
+<img width="775" height="570" alt="17-sysmon-systeminfo" src="https://github.com/user-attachments/assets/fac7fed3-13ce-4b92-b702-505e3d16a6be" />
 ---
 
 ## whoami.exe Detection
 
 Sysmon Event ID 1 captured `whoami.exe`.
 
-<!-- DRAG SYSMON WHOAMI SCREENSHOT HERE -->
-
+<img width="754" height="562" alt="18-sysmon-whoami" src="https://github.com/user-attachments/assets/fc67b042-832d-4ac4-943d-3a202d8e0a02" />
 ---
 
 ## tasklist.exe Detection
 
 Sysmon Event ID 1 captured `tasklist.exe`.
 
-<!-- DRAG SYSMON TASKLIST SCREENSHOT HERE -->
-
+<img width="748" height="555" alt="19-sysmon-tasklist" src="https://github.com/user-attachments/assets/a5f79b45-16db-4b4f-aea3-f31ec08c5e43" />
 ---
 
 ## wmic.exe Detection
 
 Sysmon Event ID 1 captured `wmic.exe`.
 
-<!-- DRAG SYSMON WMIC SCREENSHOT HERE -->
-
+<img width="774" height="564" alt="20-sysmon-wmic" src="https://github.com/user-attachments/assets/d2dfb9b6-d11e-4aae-9126-cbfc9a7bd9f5" />
 ---
 
 # LOLBin Detection Script
@@ -967,8 +954,7 @@ For matching processes it displays:
 - Command line
 - Parent image
 
-<!-- DRAG DETECTION SCRIPT OUTPUT SCREENSHOT HERE -->
-
+<img width="1225" height="526" alt="21-detection-script-output" src="https://github.com/user-attachments/assets/e00f2da7-069e-44e7-a5af-a579fae4b294" />
 ---
 
 # Threat Report
