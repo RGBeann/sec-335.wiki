@@ -1,0 +1,109 @@
+## prerequisites 
+1. install 7zip from the website 
+2. check to make sure the other compression tools are installed doing as follows:
+tar --version
+makecab /?
+diantz /?
+Get-Command Compress-Archive
+
+## task 1
+
+I used the following script written in a .ps1 file to complete the first section:
+New-Item -ItemType Directory -Path C:\temp -Force
+
+whoami /all > C:\temp\01_user_groups_privileges.txt 2>&1
+
+tasklist > C:\temp\02_running_processes.txt 2>&1
+
+netstat -ano > C:\temp\03_network_connections.txt 2>&1
+
+sc.exe query > C:\temp\04_running_services.txt 2>&1
+
+net.exe user > C:\temp\05_local_users.txt 2>&1
+
+net.exe localgroup > C:\temp\06_local_groups.txt 2>&1
+
+net.exe localgroup Administrators > C:\temp\07_administrators.txt 2>&1
+
+ipconfig /all > C:\temp\08_network_configuration.txt 2>&1
+
+netsh advfirewall show allprofiles > C:\temp\09_firewall_policies.txt 2>&1
+
+arp -a > C:\temp\10_arp_table.txt 2>&1
+
+net.exe session > C:\temp\11_smb_sessions.txt 2>&1
+
+systeminfo > C:\temp\12_system_information.txt 2>&1 
+
+2. five other usable LOLBins
+(format later from docs)
+
+3. create a dir for your archived files 
+`New-Item -ItemType Directory -Path C:\archives -Force`
+
+then archive them to the new folder
+
+Compress-Archive -Path C:\temp\*.txt ` 
+
+-DestinationPath C:\archives\enumeration-powershell.zip ` 
+
+-Force
+
+<img width="391" height="49" alt="image" src="https://github.com/user-attachments/assets/207f849d-c9c0-4d36-96cb-a1b75a316032" />
+
+
+use ` Get-Item C:\archives\enumeration-powershell.zip ` to show the zipped files it should look something like the following 
+<img width="372" height="110" alt="image" src="https://github.com/user-attachments/assets/85c3d643-a81d-4efe-8c13-9bfd6c2bdec3" />
+
+
+to use tar run 
+` tar -czf C:\archives\enumeration-tar.tar.gz -C C:\temp . `
+
+to verify run
+
+` Get-Item C:\archives\enumeration-tar.tar.gz `
+
+<img width="436" height="124" alt="image" src="https://github.com/user-attachments/assets/6fdbca78-7234-4872-b3b7-7bf8aa844ee8" />
+
+
+for 7zip run
+
+`& "C:\Tools\7zip\7zr.exe" a C:\archives\enumeration-7zip.7z C:\temp\*.txt`
+
+<img width="407" height="155" alt="image" src="https://github.com/user-attachments/assets/8e9abcc1-21dd-48c5-8545-450c92daaa73" />
+
+i setup a .ps1 file with the following run command for makecab which can be seen bellow
+
+
+`$ddf = @(`
+    `'.OPTION EXPLICIT'`
+    `'.Set CabinetNameTemplate=enumeration-makecab.cab'`
+    `'.Set DiskDirectoryTemplate=C:\archives'`
+    `'.Set CompressionType=MSZIP'`
+    `'.Set Cabinet=on'`
+    `'.Set Compress=on'`
+`)`
+
+`$ddf += Get-ChildItem C:\temp\*.txt | ForEach-Object { $_.FullName }`
+
+`$ddf | Set-Content C:\archives\makecab.ddf`
+
+`makecab /F C:\archives\makecab.ddf`
+
+
+then verified using: ` Get-Item C:\archives\enumeration-makecab.cab `
+
+<img width="368" height="161" alt="image" src="https://github.com/user-attachments/assets/8aa8409c-a2fb-4324-b21c-33fd5bf85072" />
+
+
+once youve finished the enumeration you can check your archives using: ` Get-ChildItem C:\archives `
+
+it should look something like this
+
+<img width="404" height="138" alt="image" src="https://github.com/user-attachments/assets/9dc7daf3-a554-4b03-b72c-4af3e86627d7" />
+
+
+
+
+
+
