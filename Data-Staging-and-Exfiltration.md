@@ -132,4 +132,85 @@ then start a python webserver on your kali in order to download the payload and 
 
 <img width="576" height="442" alt="image" src="https://github.com/user-attachments/assets/e107ccd4-88f3-4de2-8366-da7669955a5c" />
 
+after disabling real time security you can run your payload and connect
+
+<img width="419" height="70" alt="image" src="https://github.com/user-attachments/assets/c98c1d12-5ee8-4ceb-a371-e96656e1b79b" />
+
+
+then run:
+`download c:\temp`
+
+<img width="656" height="608" alt="image" src="https://github.com/user-attachments/assets/3371a5a3-115a-4531-bfb3-b4a93a539121" />
+
+
+<img width="949" height="219" alt="image" src="https://github.com/user-attachments/assets/0b271a1d-41b7-4624-8475-f6abae661169" />
+
+
+# Task 3: Archive Decompression and Verification
+
+## 7-Zip Archive
+
+Created an extraction directory and decompressed the `.7z` archive.
+
+```bash
+mkdir extract-7zip
+7z x enumeration-7zip.7z -oextract-7zip
+ls -lah extract-7zip
+```
+
+---
+
+## ZIP Archive
+
+Created an extraction directory and decompressed the `.zip` archive.
+
+```bash
+mkdir extract-zip
+unzip enumeration-powershell.zip -d extract-zip
+ls -lah extract-zip
+```
+
+---
+
+## TAR.GZ Archive
+
+Created an extraction directory and decompressed the `.tar.gz` archive.
+
+```bash
+mkdir extract-tar
+tar -xvzf enumeration-tar.tar.gz -C extract-tar
+ls -lah extract-tar
+```
+
+---
+
+## File Verification
+
+The extracted files were listed and one file from each archive was opened to verify that it was readable and matched the original data.
+
+```bash
+find extract-7zip -type f
+find extract-zip -type f
+find extract-tar -type f
+```
+
+Videos:
+
+
+https://github.com/user-attachments/assets/3b056268-0603-4f2b-9913-795919d9b9a0
+
+
+
+https://github.com/user-attachments/assets/12707577-4ce7-40b1-8f95-13021068cd9c
+
+
+## Questions
+
+**Which archive format produced the smallest file?**  
+The 7-Zip archive was the smallest at approximately **7.1 KB**.
+
+**Which compression tool was easiest to use?**  
+ZIP was the easiest because the `zip` and `unzip` commands were simple and straightforward it also required no setup on the Windows box to use.
+
+
 
