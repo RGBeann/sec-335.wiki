@@ -137,18 +137,6 @@ after disabling real time security you can run your payload and connect
 <img width="419" height="70" alt="image" src="https://github.com/user-attachments/assets/c98c1d12-5ee8-4ceb-a371-e96656e1b79b" />
 
 
-then run:
-`download c:\temp`
-
-<img width="656" height="608" alt="image" src="https://github.com/user-attachments/assets/3371a5a3-115a-4531-bfb3-b4a93a539121" />
-
-
-<img width="949" height="219" alt="image" src="https://github.com/user-attachments/assets/0b271a1d-41b7-4624-8475-f6abae661169" />
-
-
-
-
-
 # Data Staging and Exfiltration
 
 ## Prerequisites
@@ -376,9 +364,9 @@ download c:\temp
 ```
 
 **Screenshots:**  
-[INSERT DOWNLOAD SCREENSHOT 1 HERE]
+<img width="656" height="608" alt="image" src="https://github.com/user-attachments/assets/3371a5a3-115a-4531-bfb3-b4a93a539121" />
 
-[INSERT DOWNLOAD SCREENSHOT 2 HERE]
+<img width="949" height="219" alt="image" src="https://github.com/user-attachments/assets/0b271a1d-41b7-4624-8475-f6abae661169" />
 
 ---
 
