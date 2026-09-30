@@ -321,6 +321,7 @@ There is not a direct ATT&CK Discovery technique specifically for simply listing
 
 ## Video
 
+https://drive.google.com/file/d/1X9uG1baI2kGQrTvwNv-J8Xe1M-UpJfxV/view?usp=drive_link
 
 
 ## Questions
