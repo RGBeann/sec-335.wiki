@@ -33,7 +33,13 @@ exploit -j
 ```
 video:
 
-"insert video"
+
+https://github.com/user-attachments/assets/465e2cc7-3829-46d1-8477-968a5c6192b6
+
+
+https://github.com/user-attachments/assets/0f11d044-8bd1-4ad9-9e27-c867dcbf1ba9
+
+
 
 To access the shell once its connected 
 ```bash
@@ -105,7 +111,9 @@ exploit -j
 
 ## Video
 
-**[Insert BackdoorPutty.mp4 here]**
+https://github.com/user-attachments/assets/5446324a-c403-4943-af5b-579a7013b264
+
+
 
 ## How This Technique Achieves Persistence and Evasion
 
@@ -313,7 +321,7 @@ There is not a direct ATT&CK Discovery technique specifically for simply listing
 
 ## Video
 
-**[Insert ninecommands.andsession.mp4 here]**
+
 
 ## Questions
 
@@ -340,3 +348,86 @@ If a domain account appears in the local Administrators group, that information 
 `getuid` shows the security context of the Meterpreter session after PsExec successfully establishes access.
 
 If the session is running as `NT AUTHORITY\SYSTEM`, it confirms that the PsExec execution resulted in a highly privileged session on the target. It does **not necessarily mean that the stolen account itself was `SYSTEM`**. Instead, valid privileged credentials were used to authenticate to the target, and PsExec then created a service that executed the payload with SYSTEM privileges.
+
+# Task 4 RDP as Initial Access
+
+## Objective
+
+The goal of this lab was to enable Remote Desktop Protocol (RDP) on a Windows 10 target and establish a graphical remote session using compromised credentials.
+
+**MITRE ATT&CK:**  
+- T1021.001 – Remote Services: Remote Desktop Protocol  
+- T1078 – Valid Accounts  
+
+---
+
+## Enabling RDP
+
+RDP was enabled on the Windows 10 VM and the Windows firewall was configured to allow Remote Desktop traffic.
+
+```cmd
+REG ADD "HKLM\System\CurrentControlSet\Control\Terminal Server" /v fDenyTSConnections /t REG_DWORD /d 0 /f
+netsh advfirewall firewall set rule group="remote desktop" new enable=yes
+```
+
+RDP was then verified as listening on TCP port **3389**.
+
+```cmd
+netstat -an | findstr 3389
+```
+
+---
+
+## Connecting with RDP
+
+From the attack VM, `xfreerdp3` was used to establish an RDP session with the Windows 10 system using the compromised account credentials.
+
+```bash
+xfreerdp3 /u:champuser /p:<PASSWORD> /v:<WINDOWS_10_IP> /cert:ignore
+```
+
+https://github.com/user-attachments/assets/0964653e-cf04-4fa1-8c13-019442ab61d0
+
+
+
+---
+
+
+
+## How an Attacker Uses RDP
+
+If RDP is exposed or an attacker gains access to valid credentials, RDP can provide direct graphical access to a Windows system. Once inside the network, compromised credentials can also potentially be used to access additional systems.
+
+Unlike Meterpreter, which primarily provides a command-based post-exploitation interface, RDP gives the attacker a full graphical Windows desktop.
+
+---
+
+## Questions
+
+### How does an RDP session differ from a Meterpreter session?
+
+RDP provides a visual graphical desktop, while Meterpreter provides a command-driven post-exploitation interface with specialized tools and capabilities.
+
+### Why is RDP useful for interacting with a graphical environment?
+
+RDP is built into Windows and allows remote interaction with the normal Windows desktop without requiring an additional graphical remote-access program.
+
+### What indicators could suggest unauthorized RDP access?
+
+Possible indicators include:
+
+- Unexpected traffic on TCP port 3389
+- Connections from unfamiliar IP addresses or locations
+- Large numbers of failed login attempts
+- Successful logins following repeated failures
+- RDP activity occurring at unusual times
+
+### How can organizations reduce the RDP attack surface?
+
+Organizations can reduce risk by avoiding direct exposure of port 3389 to the internet, requiring secure remote-access methods such as VPN or Zero Trust access, limiting which accounts can use RDP, and segmenting networks to restrict unnecessary access.
+
+---
+
+## Takeaway
+
+This lab demonstrated how valid credentials combined with RDP can provide an attacker with full graphical access to a Windows system. It also showed why exposed RDP services and compromised credentials represent a significant security risk.
