@@ -9,7 +9,7 @@
 
 # 1. Executive Summary
 
-> **Complete after the remaining phases are documented so the final privilege escalation method, vulnerability, and recommendations are accurate.**
+In this lab, I will conduct a Red Team operation covering initial access, reconnaissance, data exfiltration, and local privilege escalation. I will document the steps taken throughout each phase in a penetration testing report, including the methods used and the security vulnerabilities identified and exploited.
 
 ---
 
