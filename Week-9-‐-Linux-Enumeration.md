@@ -875,7 +875,7 @@ diff -r /tmp/enumeration /tmp/extract_test/enumeration && echo "archive verified
 
 <img width="641" height="598" alt="image" src="https://github.com/user-attachments/assets/c7ba4070-af9d-468f-91aa-80d282dda8e2" />
 
-**Archive link:** *(link to `enumeration.tar.gz` / `enumeration.zip` in the repo)*
+[**Archive link:** *(link to `enumeration.tar.gz` / `enumeration.zip` in the repo)*](https://github.com/RGBeann/sec-335)
 
 ---
 
@@ -906,7 +906,7 @@ On this host the firewall rules (#9), SMB sessions (#11), and auth logs (#26) re
 
 **4. What could a defender log or alert on (auditd, process creation events, bash history) to detect this enumeration?**
 
-A defender can enable `auditd` with rules watching reads of sensitive files (`/etc/shadow`, `/etc/sudoers`, SSH keys) and execution of discovery binaries, giving process-creation events with the full command line, user, and parent process — the Linux equivalent of Sysmon Event ID 1. The tell is not any single command but the *pattern*: one process running `id`, `ps`, `ss`, `sudo -l`, a filesystem-wide SUID `find`, and `getcap -r /` back-to-back in seconds is classic automated enumeration (e.g. LinPEAS). Bash history, shipped to a central log, and alerts on mass filesystem scans or `find ... -perm -4000` across `/` are high-signal. Centralizing logs off-host matters too, since an attacker who escalates will try to wipe `auth.log` and history locally.
+A defender can enable `auditd` with rules watching reads of sensitive files (`/etc/shadow`, `/etc/sudoers`, SSH keys) and execution of discovery binaries, giving process-creation events with the full command line, user, and parent process — the Linux equivalent of Sysmon Event ID 1. The tell is not any single command but the *pattern*: one process running `id`, `ps`, `ss`, `sudo -l`, a filesystem-wide SUID `find`, and `getcap -r /` back-to-back in seconds is classic automated enumeration (e.g. LinPEAS). Bash history, shipped to a central log, and alerts on mass filesystem scans or `find ... -perm -4000` across `/` are high-signal. Centralizing logs off-host also matters, since an attacker who escalates will try to wipe `auth.log` and local history.
 
 ---
 
@@ -915,6 +915,4 @@ A defender can enable `auditd` with rules watching reads of sensitive files (`/e
 - MITRE ATT&CK - T1033, T1082, T1087.001, T1049, T1016, T1018, T1057, T1007, T1069.001, T1548.001, T1548.003, T1552.001, T1552.003, T1552.004, T1053.003, T1053.006, T1518, T1518.001, T1003.008, T1613, T1135, T1083, T1105, T1095, T1040, T1005
 - GTFOBins - https://gtfobins.github.io/
 - Man pages consulted: `id`, `ps`, `ss`, `ip`, `find`, `getcap`, `lsof`, `systemctl`, `tar`, `gzip`, `zip`
-- Other references: *(list any additional sources you used)*
 
-> Formatted with Claude
