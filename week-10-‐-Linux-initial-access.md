@@ -56,8 +56,6 @@ ip -br addr
 curl -fsSL 'https://github.com/EasyTier/EasyTier/blob/main/script/install.sh?raw=true' | sudo bash -s install
 ```
 
-The installer responded that EasyTier **already existed** in `/opt/easytier`, so I checked the installed systemd service instead of trying to reinstall it.
-
 ```bash
 systemctl list-unit-files | grep -i easytier
 systemctl list-units --all | grep -i easytier
@@ -70,9 +68,15 @@ ip -br addr
 
 **Screenshot 2 — Existing EasyTier service:** `[INSERT: ws-13 systemctl status and peer list]`
 
-### 3. Diagnose the existing EasyTier installation on Kali
+### 3. Setup the EasyTier on kali
 
 **What I did:** On the Kali VM, I checked the installed EasyTier units, interfaces, and configuration.
+
+**Install EasyTier on kali**
+
+```bash
+curl -fsSL 'https://github.com/EasyTier/EasyTier/blob/main/script/install.sh?raw=true' | sudo bash -s install
+```
 
 ```bash
 systemctl list-units --all | grep -i easytier
@@ -87,7 +91,10 @@ ping -c 4 1.1.1.1
 
 **Observed:** Kali's `easytier@default.service` was running, but its configuration used `network_name = "default"` and `network_secret = "default"`, with only a generic public peer. The EasyTier peer list showed Kali alone, and there was no EasyTier `tun0` address. Kali's normal network interface was `eth0` at `10.0.17.44/24`, and its internet connection worked. This confirmed that the problem was the VPN configuration, not Kali's general connectivity.
 
-**Screenshot 3 — Kali before the fix:** `[INSERT: service status, default configuration (redact secrets), and peer list showing only Kali]`
+**Screenshot 3 — Kali before the fix:** 
+
+<img width="670" height="165" alt="image" src="https://github.com/user-attachments/assets/de1875b2-f18c-4ceb-b926-8d55e3fac917" />
+
 
 ### 4. Replace Kali's default service with the instructor-provided configuration
 
@@ -110,7 +117,9 @@ sudo systemctl status easytier.service --no-pager
 
 **Important:** I did not run `systemctl remove`, since it is **not a valid systemctl subcommand**. I also did not delete the existing `easytier@.service` unit or alter the working service on `ws-13`. The downloaded file's location must match the actual directory used on Kali.
 
-**Screenshot 4 — Kali service replacement:** `[INSERT: the new easytier.service status, without showing the network secret]`
+**Screenshot 4 — Kali service replacement:** 
+
+<img width="589" height="248" alt="image" src="https://github.com/user-attachments/assets/c02124fd-5633-4595-b343-23ccdb4bdaf6" />
 
 ### 5. Verify the new EasyTier connection
 
