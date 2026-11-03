@@ -151,9 +151,7 @@ nc -vz 192.168.77.50 22
 
 The `nc` command checks TCP port 22 only; it should not be confused with the external SSH port used from Windows. Record whether port 22 is open on the EasyTier interface before proceeding.
 
-**Screenshot 5 — EasyTier connected:** `[INSERT: verified Kali peer table and tun0 address]`
-
-**Screenshot 6 — Direct reachability:** `[INSERT: ping to 192.168.77.50 and optional TCP port check, after running]`
+<img width="322" height="165" alt="image" src="https://github.com/user-attachments/assets/7b275b63-1402-45a2-a646-b5910f4b1fec" />
 
 ### 6. Check the SSH server on Kali
 
@@ -173,7 +171,9 @@ sudo systemctl start ssh
 sudo systemctl status ssh --no-pager
 ```
 
-**Result:** `[RECORD KALI SSH SERVICE STATUS]`
+**Result:** 
+
+<img width="512" height="82" alt="image" src="https://github.com/user-attachments/assets/a60dc152-e4ae-4db6-9f26-6e86d8e8c5cd" />
 
 **Phase 1 outcome:** EasyTier is now configured on Kali using the correct course network and peers. The container's existing EasyTier service was left intact.
 
@@ -199,7 +199,7 @@ ls -lh backdoor
 | `-f elf` | Linux executable output format |
 | `-o backdoor` | Output file |
 
-**Screenshot 7 — Payload creation:** `[INSERT: msfvenom output and file identification]`
+**Screenshot 7 — Payload creation:** <img width="509" height="170" alt="image" src="https://github.com/user-attachments/assets/a60cd00a-3fea-4fad-bdcf-c6816fb0b79b" />
 
 ### 2. Configure the listener and serve the file
 
@@ -244,9 +244,10 @@ $ hostname
 $ exit
 ```
 
-**Result:** `[RECORD THE ACTUAL HOSTNAME AND SESSION STATUS]`
+**Result:** 
 
-**Screenshot 8 — REQUIRED, hostname:** `[INSERT: open Metasploit session and hostname output from target]`
+<img width="472" height="164" alt="image" src="https://github.com/user-attachments/assets/fbc99fda-49ec-45dc-b2a0-96c82ce4e28f" />
+
 
 ### 4. Test six enumeration commands
 
@@ -264,6 +265,12 @@ $ exit
 **What this demonstrates:** Meterpreter features differ by payload and operating system. I will record actual errors or limitations rather than assuming Linux supports every Windows command.
 
 **Screenshot 9 — Enumeration:** `[INSERT: tested Meterpreter commands and their output]`
+
+<img width="281" height="95" alt="image" src="https://github.com/user-attachments/assets/8c642e14-00df-4c44-8c53-63ac73dc5294" />
+<img width="407" height="351" alt="image" src="https://github.com/user-attachments/assets/77a9728d-aae9-4367-a0df-1ace5b9cc3cf" />
+<img width="521" height="391" alt="image" src="https://github.com/user-attachments/assets/7e5fd002-99ad-413b-b16d-33223a128817" />
+<img width="194" height="103" alt="image" src="https://github.com/user-attachments/assets/838f89a3-885a-4ca2-bd05-53689ce4574d" />
+
 
 ---
 
