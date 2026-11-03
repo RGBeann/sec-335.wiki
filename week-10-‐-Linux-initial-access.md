@@ -50,8 +50,8 @@ curl -fsSL "https://github.com/EasyTier/EasyTier/blob/main/script/install.sh?raw
 **Stop, disable, and remove the stock service, then drop in your own unit file:**
 
 ```
-sudo systemctl stop easytier@.service
-sudo systemctl disable easytier@.service
+sudo systemctl stop easytier@default
+sudo systemctl disable easytier@default
 sudo systemctl remove easytier@.service
 sudo rm -f /etc/systemd/system/easytier@.service
 sudo cp your-name-easytier.service /etc/systemd/system/easytier.service
