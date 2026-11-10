@@ -463,8 +463,7 @@ Upload as the Photo → banner `Profile photo uploaded successfully: /uploads/sh
 http://192.168.77.80/uploads/shell.phtml?cmd=id
 ```
 
-![image](PASTE-SCREENSHOT-php-blocked-message.png)
-![image](PASTE-SCREENSHOT-phtml-shell-id-output.png)
+(https://drive.google.com/file/d/1PZab_Dobhmuwx9qvmeuy1Pr3ByJiu80W/view?usp=sharing)
 
 **What this reveals to an attacker:** A blacklist that names the blocked extension enumerates itself - the error message tells the attacker exactly what to avoid, and a blacklist is incomplete by definition. `.phtml` (and `.php5`, `.pht`) still execute, so the attacker gets the same `www-data` RCE as Task 7 with no request tampering at all - just a different filename. Contrast the two upload forms: one trusts the declared `Content-Type` (beaten by editing a header in Burp), the other trusts the filename (beaten by renaming), which is why every upload is tested on all three axes.
 
