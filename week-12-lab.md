@@ -8,7 +8,23 @@
 
 # Online Admission System - Web Application Vulnerability Assessment
 
-Black-box assessment of the SEC-335 Online Admission System at `http://192.168.77.90/`. Four distinct vulnerability classes were found and exploited end to end: **SQL injection**, **unrestricted file upload leading to remote code execution**, **cross-site scripting**, and **broken access control (IDOR)**. A fifth finding (**information disclosure**) is included as a backup. Each finding is documented from an attacker's perspective. It covers how the flaw was discovered, the exact request sent, the server's response, the resulting effect, the root cause, and the security impact. Each one 
+Black-box assessment of the SEC-335 Online Admission System at `http://192.168.77.90/`. Four distinct vulnerability classes were found and exploited end to end: **SQL injection**, **unrestricted file upload leading to remote code execution**, **cross-site scripting**, and **broken access control (IDOR)**. A fifth finding (**information disclosure**) is included as a backup. Each finding is documented from an attacker's perspective. It covers how the flaw was discovered, th
+<img width="715" height="453" alt="Screenshot 2026-11-17 082608" src="https://github.com/user-attachments/assets/b843cc87-f7f2-4328-ab4c-a91ebd73c568" />
+<img width="728" height="419" alt="Screenshot 2026-11-17 082750" src="https://github.com/user-attachments/assets/b4770ac4-748a-4f30-8bce-f1569b49e4f5" />
+<img width="633" height="218" alt="Screenshot 2026-11-17 084400" src="https://github.com/user-attachments/assets/141bf5bf-a9c4-4aba-962e-10836fd0ee21" />
+<img width="716" height="489" alt="Screenshot 2026-11-17 084454" src="https://github.com/user-attachments/assets/569d91b8-bb7a-4699-b4f4-b96d250b1372" />
+<img width="787" height="260" alt="Screenshot 2026-11-17 104740" src="https://github.com/user-attachments/assets/948121f5-f044-4a0d-8f2d-6667f1d61963" />
+<img width="783" height="422" alt="Screenshot 2026-11-17 115345" src="https://github.com/user-attachments/assets/8adea4be-13d0-4485-b857-14df90edb6c3" />
+<img width="1040" height="492" alt="Screenshot 2026-11-17 193427" src="https://github.com/user-attachments/assets/e8977685-75fb-4e6f-8d3a-414278ddce04" />
+<img width="1048" height="524" alt="Screenshot 2026-11-17 193617" src="https://github.com/user-attachments/assets/7f5de1cd-4316-481a-8fb4-abf5e65551f8" />
+<img width="1070" height="374" alt="Screenshot 2026-11-17 193630" src="https://github.com/user-attachments/assets/cb276729-e65c-46d8-a334-2995d5125cc0" />
+<img width="275" height="182" alt="Screenshot 2026-11-30 145215" src="https://github.com/user-attachments/assets/79542a59-61c0-4815-b766-bc267f501f1f" />
+<img width="698" height="449" alt="Screenshot 2026-11-30 145416" src="https://github.com/user-attachments/assets/6bce933a-6725-4d68-8fe9-b83db5534643" />
+<img width="472" height="227" alt="Screenshot 2026-11-30 151914" src="https://github.com/user-attachments/assets/43df70d7-1b01-4c08-b110-647636d022b2" />
+<img width="623" height="199" alt="Screenshot 2026-11-30 152012" src="https://github.com/user-attachments/assets/79309282-d6bf-40ec-9bd6-d861dd377851" />
+<img width="694" height="384" alt="Screenshot 2026-11-30 152108" src="https://github.com/user-attachments/assets/7cf74762-7a5c-41ae-af1a-28f07e1c5b10" />
+<img width="809" height="405" alt="Screenshot 2026-11-17 081144" src="https://github.com/user-attachments/assets/97ac09ac-22b9-4b9b-b928-785ae45dfe80" />
+e exact request sent, the server's response, the resulting effect, the root cause, and the security impact. Each one 
 <img width="275" height="182" alt="Screenshot 2026-11-30 145215" src="https://github.com/user-attachments/assets/2e3b01f4-630b-4e3d-8c5d-9cbdbabf5d3e" />
 is mapped to OWASP/CWE/MITRE ATT&CK and paired with a fix.
 
