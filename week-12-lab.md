@@ -8,7 +8,9 @@
 
 # Online Admission System - Web Application Vulnerability Assessment
 
-Black-box assessment of the SEC-335 Online Admission System at `http://192.168.77.90/`. Four distinct vulnerability classes were found and exploited end to end: **SQL injection**, **unrestricted file upload leading to remote code execution**, **cross-site scripting**, and **broken access control (IDOR)**. A fifth finding (**information disclosure**) is included as a backup. Each finding is documented from an attacker's perspective. It covers how the flaw was discovered, the exact request sent, the server's response, the resulting effect, the root cause, and the security impact. Each one is mapped to OWASP/CWE/MITRE ATT&CK and paired with a fix.
+Black-box assessment of the SEC-335 Online Admission System at `http://192.168.77.90/`. Four distinct vulnerability classes were found and exploited end to end: **SQL injection**, **unrestricted file upload leading to remote code execution**, **cross-site scripting**, and **broken access control (IDOR)**. A fifth finding (**information disclosure**) is included as a backup. Each finding is documented from an attacker's perspective. It covers how the flaw was discovered, the exact request sent, the server's response, the resulting effect, the root cause, and the security impact. Each one 
+<img width="275" height="182" alt="Screenshot 2026-11-30 145215" src="https://github.com/user-attachments/assets/2e3b01f4-630b-4e3d-8c5d-9cbdbabf5d3e" />
+is mapped to OWASP/CWE/MITRE ATT&CK and paired with a fix.
 
 > **Attribution:** The target is based on the free *Online Admission System* PHP project from [projectworlds](https://projectworlds.com/free-projects/php-projects/), modified by the instructor to be insecure for this lab.
 
@@ -17,7 +19,15 @@ Black-box assessment of the SEC-335 Online Admission System at `http://192.168.7
 | Item                          | Value                                                                        |
 |-------------------------------|------------------------------------------------------------------------------|
 | Target                        | Online Admission System `http://192.168.77.90/` (isolated classroom LAN)     |
-| Scope                         | **`192.168.77.90` ONLY** - no scanning or attacking anything else            |
+| Scope                         | **`192.1
+<img width="698" height="449" alt="Screenshot 2026
+<img width="694" height="384" alt="Screenshot 2026-11-30 152108" src="https://github.com/user-attachments/assets/0f2a11d0-b94c-4361-bf2e-974b29dcad61" />
+
+<img width="623" height="199" alt="Screenshot 2026-11-30 152012" src="https://github.com/user-attachments/assets/59dc689d-db2d-46c1-b5a9-b1d531fc0f19" />
+-11-30 145416" src="https://github.com/user-attachments/assets/ec64e569-673f-4ca8-ab33-b7c2b78b9728
+<img width="472" height="227" alt="Screenshot 2026-11-30 151914" src="https://github.com/user-attachments/assets/f8f80b03-e078-4f2a-a3a2-b41ec6fe72c2" />
+" />
+68.77.90` ONLY** - no scanning or attacking anything else            |
 | Stack fingerprint             | Plain PHP (no framework) + MySQL + Apache *(confirm from `Server` / `X-Powered-By` headers, `PHPSESSID` cookie, raw MySQL error text)* |
 | Applicant account             | `<student-id>` / `<password>` *(confirm: issued when you register through the admission form)* |
 | Second applicant (victim)     | `<student-id-2>` / `<password-2>` - registered by me so IDOR testing only touches my own data |
